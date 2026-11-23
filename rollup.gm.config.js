@@ -5,6 +5,7 @@ import postcss from 'rollup-plugin-postcss';
 import polyfillNode from 'rollup-plugin-polyfill-node';
 import fs from 'fs';
 import postcssLess from 'postcss-less';
+import postcssUrl from 'postcss-url';
 import path from 'path';
 
 // 从环境变量中获取入口文件和输出文件
@@ -39,6 +40,7 @@ export default {
             extract: outputCssFilePath,
             minimize: true,
             parser: postcssLess,
+            plugins: [postcssUrl({ url: 'inline', filter: (asset) => /\.woff2(\?|#|$)/.test(asset.url || ''), maxSize: 100000 })],
         }),
         polyfillNode(),
         terser({

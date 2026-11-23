@@ -1,0 +1,368 @@
+#mdp-root {
+    --mdp-bg: #ffffff;
+    --mdp-fg: #1f2328;
+    --mdp-muted: #59636e;
+    --mdp-border: #d1d9e0;
+    --mdp-code-bg: #f6f8fa;
+    --mdp-link: #0969da;
+    --mdp-accent: #0969da;
+    --mdp-bar-bg: #f6f8fa;
+    --mdp-toc-bg: #f6f8fa;
+    --mdp-quote: #59636e;
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+    background: var(--mdp-bg);
+    color: var(--mdp-fg);
+    font: 16px/1.6 sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+#mdp-root[data-theme='dark'] {
+    --mdp-bg: #0d1117;
+    --mdp-fg: #e6edf3;
+    --mdp-muted: #9198a1;
+    --mdp-border: #3d444d;
+    --mdp-code-bg: #151b23;
+    --mdp-link: #4493f8;
+    --mdp-accent: #4493f8;
+    --mdp-bar-bg: #151b23;
+    --mdp-toc-bg: #0d1117;
+    --mdp-quote: #9198a1;
+}
+
+/* 工具栏 */
+#mdp-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--mdp-bar-bg);
+    border-bottom: 1px solid var(--mdp-border);
+}
+.mdp-bar-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--mdp-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mdp-bar-right {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.mdp-btn {
+    cursor: pointer;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--mdp-border);
+    background: var(--mdp-bg);
+    color: var(--mdp-fg);
+    transition: background 0.15s, border-color 0.15s;
+}
+.mdp-btn:hover {
+    border-color: var(--mdp-accent);
+    color: var(--mdp-accent);
+}
+.mdp-btn.mdp-active {
+    background: var(--mdp-accent);
+    border-color: var(--mdp-accent);
+    color: #fff;
+}
+
+/* 布局 */
+#mdp-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+}
+#mdp-layout.mdp-source-mode {
+    display: block;
+}
+#mdp-toc {
+    position: sticky;
+    top: 64px;
+    flex: 0 0 240px;
+    max-height: calc(100vh - 96px);
+    overflow: auto;
+    padding: 12px 14px;
+    background: var(--mdp-toc-bg);
+    border: 1px solid var(--mdp-border);
+    border-radius: 8px;
+    font-size: 13px;
+}
+.mdp-toc-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--mdp-muted);
+}
+#mdp-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#mdp-toc li {
+    margin: 2px 0;
+}
+#mdp-toc li.mdp-toc-h2 {
+    padding-left: 12px;
+}
+#mdp-toc li.mdp-toc-h3 {
+    padding-left: 24px;
+}
+#mdp-toc a {
+    display: block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--mdp-fg);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#mdp-toc a:hover {
+    background: var(--mdp-code-bg);
+    color: var(--mdp-accent);
+}
+
+/* 正文 */
+#mdp-article {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 900px;
+}
+#mdp-source {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    background: var(--mdp-code-bg);
+    border: 1px solid var(--mdp-border);
+    border-radius: 8px;
+    color: var(--mdp-fg);
+    font: 13px/1.6 'Sarasa Mono SC', monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: auto;
+}
+
+.markdown-body > *:first-child {
+    margin-top: 0;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin: 24px 0 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    scroll-margin-top: 64px;
+}
+.markdown-body h1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--mdp-border);
+}
+.markdown-body h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--mdp-border);
+}
+.markdown-body h3 {
+    font-size: 1.25em;
+}
+.markdown-body h4 {
+    font-size: 1em;
+}
+.markdown-body h5 {
+    font-size: 0.875em;
+}
+.markdown-body h6 {
+    font-size: 0.85em;
+    color: var(--mdp-muted);
+}
+.markdown-body p {
+    margin: 0 0 16px;
+}
+.markdown-body a {
+    color: var(--mdp-link);
+    text-decoration: none;
+}
+.markdown-body a:hover {
+    text-decoration: underline;
+}
+.markdown-body img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+.markdown-body hr {
+    height: 1px;
+    margin: 24px 0;
+    border: 0;
+    background: var(--mdp-border);
+}
+.markdown-body blockquote {
+    margin: 0 0 16px;
+    padding: 0 1em;
+    color: var(--mdp-quote);
+    border-left: 0.25em solid var(--mdp-border);
+}
+.markdown-body ul,
+.markdown-body ol {
+    margin: 0 0 16px;
+    padding-left: 2em;
+}
+.markdown-body li {
+    margin: 4px 0;
+}
+.markdown-body li > input[type='checkbox'] {
+    margin: 0 0.35em 0.25em -1.4em;
+    vertical-align: middle;
+}
+.markdown-body code {
+    padding: 0.2em 0.4em;
+    margin: 0;
+    font-size: 85%;
+    background: var(--mdp-code-bg);
+    border-radius: 6px;
+    font-family: 'Sarasa Mono SC', monospace;
+}
+.markdown-body pre {
+    margin: 0 0 16px;
+    padding: 16px;
+    overflow: auto;
+    background: var(--mdp-code-bg);
+    border: 1px solid var(--mdp-border);
+    border-radius: 8px;
+    line-height: 1.45;
+}
+.markdown-body pre code {
+    display: block;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    background: transparent;
+    border-radius: 0;
+    white-space: pre;
+}
+.markdown-body table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: auto;
+    margin: 0 0 16px;
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+.markdown-body th,
+.markdown-body td {
+    padding: 6px 13px;
+    border: 1px solid var(--mdp-border);
+}
+.markdown-body th {
+    font-weight: 600;
+    background: var(--mdp-code-bg);
+}
+.markdown-body tr:nth-child(2n) td {
+    background: var(--mdp-code-bg);
+}
+
+/* 代码高亮：Shiki css-variables 主题，颜色落到 --shiki-* 变量。
+   亮色＝IDEA Light 实测色板（参考 dsh-plugins App.tsx IDEA_LIGHT）；暗色＝IDEA Darcula。 */
+#mdp-root {
+    --shiki-foreground: #080808;
+    --shiki-background: transparent;
+    --shiki-token-comment: #8c8c8c;
+    --shiki-token-string: #067d17;
+    --shiki-token-string-expression: #067d17;
+    --shiki-token-keyword: #0033b3;
+    --shiki-token-constant: #1750eb;
+    --shiki-token-function: #1750eb;
+    --shiki-token-variable: #248f8f;
+    --shiki-token-type: #7a7a43;
+    --shiki-token-operator: #871094;
+    --shiki-token-parameter: #080808;
+    --shiki-token-punctuation: #080808;
+    --shiki-token-link: #0033b3;
+    --shiki-token-inserted: #067d17;
+    --shiki-token-deleted: #c75450;
+    --shiki-token-changed: #cc7832;
+}
+#mdp-root[data-theme='dark'] {
+    --shiki-foreground: #a9b7c6;
+    --shiki-background: transparent;
+    --shiki-token-comment: #808080;
+    --shiki-token-string: #6a8759;
+    --shiki-token-string-expression: #6a8759;
+    --shiki-token-keyword: #cc7832;
+    --shiki-token-constant: #6897bb;
+    --shiki-token-function: #ffc66d;
+    --shiki-token-variable: #9876aa;
+    --shiki-token-type: #a9b7c6;
+    --shiki-token-operator: #a9b7c6;
+    --shiki-token-parameter: #a9b7c6;
+    --shiki-token-punctuation: #a9b7c6;
+    --shiki-token-link: #287bde;
+    --shiki-token-inserted: #6a8759;
+    --shiki-token-deleted: #c75450;
+    --shiki-token-changed: #cc7832;
+}
+.markdown-body pre.shiki {
+    background: var(--mdp-code-bg);
+}
+.markdown-body pre.shiki code {
+    background: transparent;
+}
+
+@media (max-width: 800px) {
+    #mdp-layout {
+        flex-direction: column;
+    }
+    #mdp-toc {
+        position: static;
+        flex: 1 1 auto;
+        width: 100%;
+        max-height: none;
+    }
+}
+
+/* Mermaid 图表 */
+.mdp-mermaid {
+    margin: 0 0 16px;
+    padding: 12px;
+    text-align: center;
+    overflow: auto;
+    background: var(--mdp-code-bg);
+    border: 1px solid var(--mdp-border);
+    border-radius: 8px;
+}
+.mdp-mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+.mdp-mermaid-error {
+    border-color: #f85149;
+}
+
+/* KaTeX 公式 */
+.markdown-body .katex {
+    font-size: 1.1em;
+}
+.markdown-body .katex-display {
+    margin: 0 0 16px;
+    padding: 4px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}

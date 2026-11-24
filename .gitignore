@@ -21,4 +21,5 @@
 # tampermonkey
 /js/tampermonkey/**/dist.js
 /js/tampermonkey/**/dist.css
+**/.secrets.DO-NOT-READ.js
 /.session-files/

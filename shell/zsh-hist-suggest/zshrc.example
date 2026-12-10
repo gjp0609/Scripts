@@ -1,0 +1,25 @@
+# 精简的 ~/.zshrc 示例：基础历史配置 + 历史建议列表
+# 按需删改；本文件不含任何个人路径或凭据。
+
+# ---- 基础 ----
+autoload -Uz compinit && compinit
+setopt AUTO_CD            # 直接输入目录名即 cd
+setopt INTERACTIVE_COMMENTS
+bindkey -e                # emacs 键位，↑/↓/←/→ 才有默认行为
+
+# ---- 历史 ----
+HISTFILE=~/.zsh_history
+HISTSIZE=10000            # 内存中的条数
+SAVEHIST=100000           # 写入文件的上限
+setopt HIST_IGNORE_DUPS   # 连续重复不重复记录
+setopt HIST_IGNORE_SPACE  # 以空格开头的命令不入历史
+setopt SHARE_HISTORY      # 多个终端共享历史
+
+# ---- 历史建议列表 ----
+# 配色：颜色名 / 256 色编号 / #RRGGBB 均可，改成自己喜欢的即可
+_hist_match_style='fg=#ffd75f,bold,underline'                      # 未选中行的命中词
+_hist_selected_style='fg=#e6e6e6,bg=#2d333b,bold'                   # 选中行非命中部分
+_hist_selected_match_style='fg=#ffd75f,bg=#2d333b,bold,underline'   # 选中行的命中词
+
+# 把 zle-hist-list.zsh 放到 ~/.config/zsh/ 下，或用绝对路径
+[[ -r ~/.config/zsh/zle-hist-list.zsh ]] && source ~/.config/zsh/zle-hist-list.zsh
